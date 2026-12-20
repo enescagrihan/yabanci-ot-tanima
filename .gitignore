@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# .pt modeller repoya girmez. models/best.onnx ise yayın için repoda tutulur
+# (~10 MB, GitHub'ın 100 MB dosya sınırının çok altında).
+models/*.pt
+uploads/*
+!uploads/.gitkeep
+*.pt
+
+# Colab / eğitim çıktıları
+runs/
+datasets/

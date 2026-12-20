@@ -1,0 +1,12 @@
+# Render "Blueprint" dosyası: repoyu Render'a bağlayınca bu ayarlarla kurulur.
+services:
+  - type: web
+    name: yabanci-ot-tanima
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SAMPLE_FPS
+        value: "2"
+      - key: CONF_THRESHOLD
+        value: "0.35"

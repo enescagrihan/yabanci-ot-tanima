@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5a4c"/>
+    </marker>
+  </defs>
+  <rect width="980" height="600" fill="#f7f9f5"/>
+  <text x="490" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1d2b1f">Model bir kareden "ekin mi, yabancı ot mu?" kararına nasıl varıyor?</text>
+
+  <!-- 1 Girdi -->
+  <rect x="20" y="70" width="140" height="190" rx="10" fill="#fff" stroke="#8aa58e"/>
+  <text x="90" y="96" text-anchor="middle" font-size="14" font-weight="600" fill="#1d2b1f">1 · Girdi</text>
+  <rect x="40" y="110" width="100" height="70" rx="4" fill="#8b6b4a"/>
+  <ellipse cx="65" cy="140" rx="12" ry="7" fill="#3f9b4f"/>
+  <ellipse cx="78" cy="152" rx="10" ry="5" fill="#3f9b4f"/>
+  <path d="M108 160 l4 -22 l4 22 M116 160 l6 -18 M104 160 l-5 -16" stroke="#9bc53d" stroke-width="2.5" fill="none"/>
+  <text x="90" y="202" text-anchor="middle" font-size="11.5" fill="#5c6b5e">video karesi</text>
+  <text x="90" y="220" text-anchor="middle" font-size="11.5" fill="#5c6b5e">→ 640×640'a</text>
+  <text x="90" y="236" text-anchor="middle" font-size="11.5" fill="#5c6b5e">oranı bozmadan</text>
+  <text x="90" y="252" text-anchor="middle" font-size="11.5" fill="#5c6b5e">ölçekleme</text>
+
+  <!-- 2 Backbone -->
+  <rect x="190" y="70" width="230" height="190" rx="10" fill="#fff" stroke="#2f6b3a"/>
+  <text x="305" y="96" text-anchor="middle" font-size="14" font-weight="600" fill="#1d2b1f">2 · Omurga (Backbone)</text>
+  <text x="305" y="114" text-anchor="middle" font-size="11.5" fill="#5c6b5e">Evrişimli sinir ağı (CNN) katmanları</text>
+  <rect x="208" y="128" width="58" height="96" rx="4" fill="#dcebdc"/>
+  <rect x="276" y="140" width="58" height="72" rx="4" fill="#bcd9bf"/>
+  <rect x="344" y="150" width="58" height="52" rx="4" fill="#94c39a"/>
+  <text x="237" y="172" text-anchor="middle" font-size="11" fill="#1d2b1f">kenar</text>
+  <text x="237" y="187" text-anchor="middle" font-size="11" fill="#1d2b1f">renk</text>
+  <text x="305" y="172" text-anchor="middle" font-size="11" fill="#1d2b1f">doku</text>
+  <text x="305" y="187" text-anchor="middle" font-size="11" fill="#1d2b1f">damar</text>
+  <text x="373" y="172" text-anchor="middle" font-size="11" fill="#1d2b1f">yaprak</text>
+  <text x="373" y="187" text-anchor="middle" font-size="11" fill="#1d2b1f">şekli</text>
+  <text x="305" y="246" text-anchor="middle" font-size="11.5" fill="#5c6b5e">basitten karmaşığa özellikler</text>
+
+  <!-- 3 Neck -->
+  <rect x="450" y="70" width="190" height="190" rx="10" fill="#fff" stroke="#2f6b3a"/>
+  <text x="545" y="96" text-anchor="middle" font-size="14" font-weight="600" fill="#1d2b1f">3 · Boyun (Neck)</text>
+  <text x="545" y="114" text-anchor="middle" font-size="11.5" fill="#5c6b5e">Çok ölçekli birleştirme</text>
+  <circle cx="490" cy="155" r="7" fill="#94c39a"/>
+  <circle cx="545" cy="155" r="13" fill="#94c39a"/>
+  <circle cx="605" cy="155" r="20" fill="#94c39a"/>
+  <text x="490" y="194" text-anchor="middle" font-size="11" fill="#1d2b1f">küçük</text>
+  <text x="545" y="194" text-anchor="middle" font-size="11" fill="#1d2b1f">orta</text>
+  <text x="605" y="194" text-anchor="middle" font-size="11" fill="#1d2b1f">büyük</text>
+  <text x="545" y="228" text-anchor="middle" font-size="11.5" fill="#5c6b5e">filiz ile olgun bitki</text>
+  <text x="545" y="244" text-anchor="middle" font-size="11.5" fill="#5c6b5e">aynı karede bulunabilir</text>
+
+  <!-- 4 Head -->
+  <rect x="670" y="70" width="290" height="190" rx="10" fill="#fff" stroke="#2f6b3a"/>
+  <text x="815" y="96" text-anchor="middle" font-size="14" font-weight="600" fill="#1d2b1f">4 · Baş (Head) → Çıktı</text>
+  <text x="815" y="114" text-anchor="middle" font-size="11.5" fill="#5c6b5e">Her aday için tek seferde (one-stage):</text>
+  <text x="690" y="140" font-size="12" fill="#1d2b1f">• kutu: x1, y1, x2, y2</text>
+  <text x="690" y="160" font-size="12" fill="#1d2b1f">• sınıf olasılıkları:</text>
+  <rect x="705" y="168" width="150" height="12" rx="2" fill="#e8eee8"/>
+  <rect x="705" y="168" width="128" height="12" rx="2" fill="#e0402c"/>
+  <text x="862" y="178" font-size="11" fill="#1d2b1f">weed 0.85</text>
+  <rect x="705" y="186" width="150" height="12" rx="2" fill="#e8eee8"/>
+  <rect x="705" y="186" width="20" height="12" rx="2" fill="#2e9d4f"/>
+  <text x="862" y="196" font-size="11" fill="#1d2b1f">crop 0.13</text>
+  <text x="690" y="224" font-size="12" fill="#1d2b1f">• YOLO26: NMS gerektirmeyen</text>
+  <text x="702" y="241" font-size="12" fill="#1d2b1f">uçtan uca (end-to-end) çıktı</text>
+
+  <line x1="160" y1="165" x2="186" y2="165" stroke="#4a5a4c" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="420" y1="165" x2="446" y2="165" stroke="#4a5a4c" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="640" y1="165" x2="666" y2="165" stroke="#4a5a4c" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- Alt panel: ipuçları -->
+  <rect x="20" y="290" width="940" height="160" rx="12" fill="#eef5ee" stroke="#b9d3bc"/>
+  <text x="40" y="318" font-size="14" font-weight="700" fill="#2f6b3a">Ağın eğitim verisinden öğrenebildiği görsel ipuçları</text>
+  <text x="40" y="338" font-size="11.5" fill="#5c6b5e">Bu ipuçları elle kodlanmaz; etiketli örneklerden otomatik öğrenilir. Klasik yöntemlerde ise her biri ayrı ayrı elle tasarlanırdı.</text>
+  <g font-size="12" fill="#1d2b1f">
+    <rect x="40" y="352" width="170" height="82" rx="8" fill="#fff" stroke="#cfe0d1"/>
+    <text x="125" y="374" text-anchor="middle" font-weight="600">Renk</text>
+    <text x="125" y="394" text-anchor="middle" font-size="11" fill="#5c6b5e">bitkiyi topraktan</text>
+    <text x="125" y="410" text-anchor="middle" font-size="11" fill="#5c6b5e">ayırır (ExG fikri)</text>
+
+    <rect x="224" y="352" width="170" height="82" rx="8" fill="#fff" stroke="#cfe0d1"/>
+    <text x="309" y="374" text-anchor="middle" font-weight="600">Yaprak şekli</text>
+    <text x="309" y="394" text-anchor="middle" font-size="11" fill="#5c6b5e">dar yaprak (çim tipi) /</text>
+    <text x="309" y="410" text-anchor="middle" font-size="11" fill="#5c6b5e">geniş yaprak</text>
+
+    <rect x="408" y="352" width="170" height="82" rx="8" fill="#fff" stroke="#cfe0d1"/>
+    <text x="493" y="374" text-anchor="middle" font-weight="600">Doku ve damar</text>
+    <text x="493" y="394" text-anchor="middle" font-size="11" fill="#5c6b5e">yüzey deseni,</text>
+    <text x="493" y="410" text-anchor="middle" font-size="11" fill="#5c6b5e">kenar dişliliği</text>
+
+    <rect x="592" y="352" width="170" height="82" rx="8" fill="#fff" stroke="#cfe0d1"/>
+    <text x="677" y="374" text-anchor="middle" font-weight="600">Boyut ve evre</text>
+    <text x="677" y="394" text-anchor="middle" font-size="11" fill="#5c6b5e">aynı türün farklı</text>
+    <text x="677" y="410" text-anchor="middle" font-size="11" fill="#5c6b5e">büyüme evreleri</text>
+
+    <rect x="776" y="352" width="170" height="82" rx="8" fill="#fff" stroke="#cfe0d1"/>
+    <text x="861" y="374" text-anchor="middle" font-weight="600">Bağlam</text>
+    <text x="861" y="394" text-anchor="middle" font-size="11" fill="#5c6b5e">ekim sırası üzerinde mi,</text>
+    <text x="861" y="410" text-anchor="middle" font-size="11" fill="#5c6b5e">sıra arasında mı?</text>
+  </g>
+
+  <!-- Eğitim notu -->
+  <rect x="20" y="470" width="940" height="110" rx="12" fill="#fff8e6" stroke="#e8d49a"/>
+  <text x="40" y="498" font-size="14" font-weight="700" fill="#7a5c00">Bu ağırlıklar nereden geliyor? → Aktarım öğrenmesi (transfer learning)</text>
+  <text x="40" y="522" font-size="12" fill="#1d2b1f">① COCO veri setinde (80 genel nesne sınıfı) önceden eğitilmiş YOLO26: kenar, doku, şekil gibi genel görsel bilgiyi zaten biliyor.</text>
+  <text x="40" y="544" font-size="12" fill="#1d2b1f">② Etiketli crop/weed resimleriyle ince ayar (fine-tuning): ağ "ekin" ve "ot" kavramlarını bu genel bilginin üstüne kuruyor.</text>
+  <text x="40" y="566" font-size="12" fill="#1d2b1f">③ Sonuç: sıfırdan eğitime göre çok daha az veri ve GPU süresiyle kullanılabilir bir model.</text>
+</svg>

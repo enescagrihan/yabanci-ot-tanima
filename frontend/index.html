@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yabancı Ot Tanıma</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-row">
+      <h1>Yabancı Ot Tanıma</h1>
+      <nav>
+        <a href="/" aria-current="page">Analiz</a>
+        <a href="/yontem">Yöntem ve Literatür</a>
+      </nav>
+    </div>
+    <p id="model-info" class="muted">Model bilgisi yükleniyor…</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <form id="upload-form">
+        <input type="file" id="video-input" name="video" accept="video/*" required>
+        <button type="submit" id="submit-btn">Analiz et</button>
+      </form>
+      <div id="progress-wrap" hidden>
+        <progress id="progress" max="1" value="0"></progress>
+        <span id="progress-text">0%</span>
+      </div>
+      <p id="message" role="status"></p>
+    </section>
+
+    <section class="card" id="player-card" hidden>
+      <div class="player">
+        <video id="video" controls playsinline></video>
+        <canvas id="overlay"></canvas>
+      </div>
+      <div class="legend">
+        <span><i class="swatch weed"></i>Yabancı ot</span>
+        <span><i class="swatch other"></i>Diğer (ekin vb.)</span>
+      </div>
+    </section>
+
+    <section class="card" id="summary-card" hidden>
+      <h2>Özet</h2>
+      <dl id="summary"></dl>
+      <table>
+        <thead><tr><th>Sınıf</th><th>Tespit sayısı</th></tr></thead>
+        <tbody id="class-table"></tbody>
+      </table>
+    </section>
+
+    <!-- Kullanıcı kutuları gördükten sonra aklına gelen ilk soru "bunu nasıl buluyor?" olur;
+         cevabı tam o noktada, katlanabilir bir kartta veriyoruz. -->
+    <section class="card">
+      <details>
+        <summary>Model ekini ve yabancı otu nasıl ayırt ediyor?</summary>
+        <img src="/assets/nasil_taniyor.svg" alt="Video karesinden ekin/yabancı ot kararına giden adımlar: girdi, omurga, boyun, baş ve öğrenilen görsel ipuçları" class="figure">
+        <p class="muted">
+          Kare 640×640'a ölçeklenir; evrişimli sinir ağı renk, yaprak şekli, doku ve bağlam gibi ipuçlarını
+          etiketli örneklerden öğrenir ve her bitki için bir kutu ile "ekin / yabancı ot" olasılığı üretir.
+          <a href="/yontem">Literatür taramasının tamamı ve kaynaklar →</a>
+        </p>
+      </details>
+    </section>
+  </main>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+:root {
+  --bg: #f4f6f2;
+  --card: #fff;
+  --text: #1d2b1f;
+  --muted: #5c6b5e;
+  --weed: #e0402c;
+  --other: #2e9d4f;
+  --accent: #2f6b3a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
+header { padding: 1.25rem 1.5rem; background: var(--accent); color: #fff; }
+header h1 { margin: 0; font-size: 1.4rem; }
+header .muted { color: #d6e6d8; margin: .25rem 0 0; font-size: .9rem; }
+main { max-width: 960px; margin: 1.5rem auto; padding: 0 1rem; display: grid; gap: 1rem; }
+.card { background: var(--card); border-radius: 10px; padding: 1rem 1.25rem; box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
+.card h2 { margin-top: 0; font-size: 1.1rem; }
+form { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
+button { background: var(--accent); color: #fff; border: 0; padding: .55rem 1.1rem; border-radius: 6px; cursor: pointer; font-size: 1rem; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+#progress-wrap { display: flex; gap: .75rem; align-items: center; margin-top: .75rem; }
+progress { flex: 1; height: 1rem; }
+#message.error { color: var(--weed); }
+.player { position: relative; width: 100%; }
+.player video { width: 100%; max-height: 70vh; display: block; border-radius: 6px; background: #000; }
+/* Canvas videonun tam üstünde durur; tıklamalar videonun kontrollerine geçsin diye pointer-events: none */
+.player canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.legend { display: flex; gap: 1.25rem; margin-top: .5rem; font-size: .9rem; color: var(--muted); }
+.swatch { display: inline-block; width: .9rem; height: .9rem; border-radius: 2px; margin-right: .35rem; vertical-align: -2px; }
+.swatch.weed { background: var(--weed); }
+.swatch.other { background: var(--other); }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; }
+dt { color: var(--muted); }
+dd { margin: 0; font-weight: 600; }
+table { border-collapse: collapse; width: 100%; margin-top: .75rem; }
+th, td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid #e4e9e3; }
+
+/* ---------- Üst menü ---------- */
+.header-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+nav { display: flex; gap: .25rem; }
+nav a { color: #e3efe5; text-decoration: none; padding: .35rem .75rem; border-radius: 6px; font-size: .95rem; }
+nav a:hover { background: rgb(255 255 255 / .12); }
+nav a[aria-current="page"] { background: rgb(255 255 255 / .2); color: #fff; font-weight: 600; }
+
+/* ---------- "Nasıl çalışır?" kartı ---------- */
+details summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; }
+details[open] summary { margin-bottom: .75rem; }
+.figure { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e4e9e3; }
+
+/* ---------- Yöntem ve Literatür sayfası ---------- */
+main.doc-layout { max-width: 1180px; grid-template-columns: 250px minmax(0, 1fr); align-items: start; }
+.toc { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; font-size: .88rem; }
+.toc h2 { font-size: .95rem; margin: 0 0 .5rem; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: .3rem 0; }
+.toc li.h3 { padding-left: .9rem; font-size: .84rem; }
+.toc a { color: var(--accent); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.doc { line-height: 1.65; padding: 1.5rem 2rem; }
+.doc h1 { font-size: 1.6rem; margin-top: 0; }
+.doc h2 { font-size: 1.25rem; margin-top: 2rem; padding-top: .5rem; border-top: 1px solid #e4e9e3; scroll-margin-top: 1rem; }
+.doc h3 { font-size: 1.05rem; margin-top: 1.5rem; scroll-margin-top: 1rem; }
+.doc blockquote { margin: 1rem 0; padding: .75rem 1rem; background: #eef5ee; border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; }
+.doc blockquote p { margin: 0; }
+.doc img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e4e9e3; }
+.doc table { font-size: .9rem; margin: 1rem 0; display: block; overflow-x: auto; }
+.doc th { background: #f4f6f2; }
+.doc code { background: #f1f3ef; padding: .1rem .3rem; border-radius: 4px; font-size: .9em; }
+.doc a { color: var(--accent); word-break: break-word; }
+@media (max-width: 800px) {
+  main.doc-layout { grid-template-columns: 1fr; }
+  .toc { position: static; max-height: none; }
+  .doc { padding: 1rem; }
+}
+
+/* Tarayıcının [hidden] davranışını, display tanımlayan kurallar ezmesin
+   (ör. #progress-wrap { display:flex } hidden olsa bile görünüyordu). */
+[hidden] { display: none !important; }
+.doc hr { display: none; }
+@media (max-width: 800px) {
+  main.doc-layout { grid-template-columns: minmax(0, 1fr); }
+}
