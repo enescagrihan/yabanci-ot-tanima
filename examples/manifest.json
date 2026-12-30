@@ -1,0 +1,62 @@
+[
+  {
+    "id": "yabanci-ot-video",
+    "kind": "video",
+    "title": "Yabancı-ot-video",
+    "description": "Video, 48 sn, ot görülen kare: %93",
+    "media": "yabanci-ot-video.mp4",
+    "poster": "yabanci-ot-video_kapak.jpg",
+    "result": "yabanci-ot-video.json",
+    "source": "3f67f79d2be8"
+  },
+  {
+    "id": "p1",
+    "kind": "image",
+    "title": "p1",
+    "description": "Fotoğraf, 1 ot, 0 ekin",
+    "media": "p1.jpg",
+    "poster": "p1_kapak.jpg",
+    "result": "p1.json",
+    "source": "6c09fd701370"
+  },
+  {
+    "id": "p2",
+    "kind": "image",
+    "title": "p2",
+    "description": "Fotoğraf, 1 ot, 0 ekin",
+    "media": "p2.jpg",
+    "poster": "p2_kapak.jpg",
+    "result": "p2.json",
+    "source": "38bd5aeb2d1c"
+  },
+  {
+    "id": "p3",
+    "kind": "image",
+    "title": "p3",
+    "description": "Fotoğraf, 0 ot, 1 ekin",
+    "media": "p3.jpg",
+    "poster": "p3_kapak.jpg",
+    "result": "p3.json",
+    "source": "54054af5b4d8"
+  },
+  {
+    "id": "p4",
+    "kind": "image",
+    "title": "p4",
+    "description": "Fotoğraf, 1 ot, 1 ekin",
+    "media": "p4.jpg",
+    "poster": "p4_kapak.jpg",
+    "result": "p4.json",
+    "source": "fdabed9e058a"
+  },
+  {
+    "id": "p5",
+    "kind": "image",
+    "title": "p5",
+    "description": "Fotoğraf, 1 ot, 0 ekin",
+    "media": "p5.jpg",
+    "poster": "p5_kapak.jpg",
+    "result": "p5.json",
+    "source": "ce027d9afca2"
+  }
+]

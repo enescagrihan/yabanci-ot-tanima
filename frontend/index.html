@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport-fit=cover: çentikli telefonlarda tam ekran; kenar boşluklarını CSS'te safe-area ile veriyoruz -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#E9EEE4">
+  <title>Yabancı Ot Tespiti</title>
+  <link rel="preload" href="/static/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 3h5M3 3v5M21 3h-5M21 3v5M3 21h5M3 21v-5M21 21h-5M21 21v-5"/>
+        <path class="leaf" d="M12 17c0-4 2-7 6-8-1 4-3 7-6 8Zm0 0c0-3-2-5-5-6 0 3 2 5 5 6Z"/>
+      </svg>
+      <span>Yabancı Ot Tespiti</span>
+    </div>
+    <nav class="report" id="report-links" hidden aria-label="Rapor">
+      <a href="/rapor" target="_blank" rel="noopener">Raporu oku</a>
+      <a href="/rapor/indir" class="report-dl">PDF indir</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <!-- Görüntü alanı: sayfanın kalbi. Kare çerçeve (quadrat) sahada örnekleme yapılan alanı çağrıştırır. -->
+    <section class="stage" aria-label="Analiz görüntüsü">
+      <div class="quadrat" id="quadrat">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+
+        <div class="media" id="media">
+          <video id="video" playsinline muted loop controls preload="metadata" hidden></video>
+          <img id="photo" alt="" hidden>
+          <canvas id="overlay"></canvas>
+        </div>
+
+        <div class="empty" id="empty">
+          <p class="empty-title">Bir tarla videosu ya da fotoğrafı seç.</p>
+          <p>Model yabancı otları turuncu, ekinleri yeşil işaretler.</p>
+        </div>
+
+        <div class="busy" id="busy" hidden>
+          <div class="busy-row"><span id="phase">Yükleniyor</span><span id="progress-text">%0</span></div>
+          <div class="bar"><span id="bar-fill"></span></div>
+        </div>
+
+        <div class="drop-hint" id="drop-hint" hidden>Bırak, tarayalım</div>
+      </div>
+
+      <div class="readout">
+        <div class="tally" aria-live="polite">
+          <div class="count weed"><span class="num" id="weed-count">0</span><span class="lbl">yabancı ot</span></div>
+          <div class="count crop"><span class="num" id="crop-count">0</span><span class="lbl">ekin</span></div>
+          <p class="scope" id="tally-scope">Henüz tarama yok</p>
+        </div>
+        <div class="controls">
+          <button type="button" class="toggle weed" aria-pressed="true" data-layer="weed">Otları göster</button>
+          <button type="button" class="toggle crop" aria-pressed="true" data-layer="crop">Ekinleri göster</button>
+        </div>
+      </div>
+      <p class="now" id="now-title"></p>
+      <p class="message" id="message" role="status"></p>
+    </section>
+
+    <aside class="rail">
+      <section class="upload" aria-labelledby="upload-h">
+        <h2 id="upload-h">Kendi görüntünü tara</h2>
+        <p class="hint" id="limit-hint">Video için 10–20 saniye yeterli.</p>
+        <div class="upload-actions">
+          <!-- capture="environment": telefonda doğrudan arka kamerayı açar. Masaüstünde anlamsız olduğu için gizli (CSS: .touch-only). -->
+          <label class="btn btn-ink touch-only">
+            <input type="file" id="cam-video" accept="video/*" capture="environment">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10.5 21 7.5v9l-5.5-3"/></svg>
+            Video çek
+          </label>
+          <label class="btn btn-ink touch-only">
+            <input type="file" id="cam-photo" accept="image/*" capture="environment">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3l1.5-2h7L17 7.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            Fotoğraf çek
+          </label>
+          <label class="btn btn-line">
+            <input type="file" id="pick-file" accept="video/*,image/jpeg,image/png,image/webp">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 14v5h14v-5"/></svg>
+            <span class="touch-only-inline">Galeriden seç</span><span class="pointer-only-inline">Dosya seç</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="samples" id="samples" hidden aria-labelledby="samples-h">
+        <h2 id="samples-h">Örnekler</h2>
+        <p class="hint">Analizi hazır. Dokun, hemen açılsın.</p>
+        <ul class="sample-list" id="sample-list"></ul>
+      </section>
+
+      <section class="summary" id="summary" hidden aria-labelledby="summary-h">
+        <h2 id="summary-h">Tarama özeti</h2>
+        <dl class="facts" id="facts"></dl>
+        <table class="classes">
+          <thead><tr><th scope="col">Sınıf</th><th scope="col">Tespit</th></tr></thead>
+          <tbody id="class-table"></tbody>
+        </table>
+      </section>
+
+      <p class="model" id="model-info">Model yükleniyor…</p>
+    </aside>
+  </main>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

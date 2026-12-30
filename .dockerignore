@@ -1,0 +1,11 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+uploads/*
+notebooks
+tests
+models/*.pt
+*.zip
